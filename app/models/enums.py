@@ -1,0 +1,22 @@
+from enum import Enum
+
+
+class RFQStatus(str, Enum):
+    UPCOMING = "UPCOMING"
+    ACTIVE = "ACTIVE"
+    CLOSED = "CLOSED"
+    FORCE_CLOSED = "FORCE_CLOSED"
+
+
+class TriggerType(str, Enum):
+    BID_RECEIVED = "BID_RECEIVED"
+    ANY_RANK_CHANGE = "ANY_RANK_CHANGE"
+    L1_CHANGE = "L1_CHANGE"
+
+
+class ActivityEventType(str, Enum):
+    BID_PLACED = "BID_PLACED"
+    TIME_EXTENDED = "TIME_EXTENDED"
+    RANK_CHANGED = "RANK_CHANGED"
+    AUCTION_CLOSED = "AUCTION_CLOSED"
+    FORCE_CLOSED = "FORCE_CLOSED"

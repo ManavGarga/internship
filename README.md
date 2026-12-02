@@ -5,10 +5,18 @@ A full-stack reverse-auction freight RFQ system built with **FastAPI**, **SQLAlc
 ---
 
 ## Deliverables
-- **High-Level Design & Architecture Diagram:** [docs/HLD.md](docs/HLD.md)
+- **High-Level Design & Architecture Diagram:** [docs/HLD.md](docs/HLD.md) and [Architecture Diagram](<docs/British Auction RFQ Architecture Diagram.png>)
 - **Database Schema & ER Diagram:** [docs/SCHEMA.md](docs/SCHEMA.md)
 - **Backend Code:** `app/`, `alembic/`, `scripts/`, `tests/`
 - **Frontend Code:** `frontend/`
+
+---
+
+## Technologies Used
+- **Backend:** Python 3.11+, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic v2, Uvicorn, Psycopg 3
+- **Database:** PostgreSQL 14+
+- **Frontend:** React 18, Vite, Tailwind CSS, React Router, Axios
+- **Testing:** Pytest, FastAPI `TestClient`
 
 ---
 
@@ -17,6 +25,7 @@ A full-stack reverse-auction freight RFQ system built with **FastAPI**, **SQLAlc
 ```text
 .
 ├── docs/
+│   ├── British Auction RFQ Architecture Diagram.png
 │   ├── HLD.md               # High-level architecture & concurrency flow (Mermaid)
 │   └── SCHEMA.md            # ER diagram, PostgreSQL DDL, constraints & indexes
 ├── app/
@@ -85,6 +94,20 @@ npm install
 npm run dev
 ```
 Open `http://localhost:5173`.
+
+### 4. How to Run the Application (Both Servers)
+1. Start PostgreSQL and ensure `DATABASE_URL` in `.env` is valid.
+2. In terminal 1 (backend):
+   ```bash
+   source .venv/bin/activate
+   uvicorn app.main:app --reload --port 8000
+   ```
+3. In terminal 2 (frontend):
+   ```bash
+   cd frontend
+   npm run dev
+   ```
+4. Visit `http://localhost:5173` in your browser (API Swagger docs are at `http://localhost:8000/docs`).
 
 ---
 

@@ -2,6 +2,8 @@
 
 ## 1. Architecture Diagram
 
+![British Auction RFQ Architecture Diagram](<./British Auction RFQ Architecture Diagram.png>)
+
 ```mermaid
 flowchart LR
     subgraph Client["Client (React + Vite + Tailwind)"]
